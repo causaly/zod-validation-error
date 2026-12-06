@@ -47,6 +47,10 @@ describe('joinPath()', () => {
 
     test('handles strings with special characters', () => {
       expect(joinPath(['exports', './*'])).toEqual('exports["./*"]');
+      expect(joinPath(['o', 'a.b'])).toEqual('o["a.b"]');
+      expect(joinPath(['o', 'c d'])).toEqual('o["c d"]');
+      expect(joinPath(['o', '1a'])).toEqual('o["1a"]');
+      expect(joinPath(['o', ''])).toEqual('o[""]');
     });
 
     test('handles strings with empty quoted string', () => {

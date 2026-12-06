@@ -109,7 +109,7 @@ describe('MessageBuilder', () => {
       if (isZodErrorLike(err) && isNonEmptyArray(err.issues)) {
         const message = messageBuilder(err.issues);
         expect(message).toMatchInlineSnapshot(
-          `"Validation error: Invalid literal value, expected "success" at "custom-path.status""`
+          `"Validation error: Invalid literal value, expected "success" at "["custom-path"].status""`
         );
       }
     }

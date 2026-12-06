@@ -4,7 +4,7 @@ import type { NonEmptyArray } from './NonEmptyArray.ts';
 /**
  * @see https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Lexical_grammar#identifiers
  */
-const identifierRegex = /[$_\p{ID_Start}][$\u200c\u200d\p{ID_Continue}]*/u;
+const identifierRegex = /^[$_\p{ID_Start}][$\u200c\u200d\p{ID_Continue}]*$/u;
 
 export function joinPath(path: NonEmptyArray<PropertyKey>): string {
   if (path.length === 1) {
