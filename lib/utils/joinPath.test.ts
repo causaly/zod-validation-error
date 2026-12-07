@@ -1,4 +1,5 @@
 import { joinPath } from './joinPath.ts';
+import type { NonEmptyArray } from './NonEmptyArray.ts';
 
 describe('joinPath()', () => {
   describe('single-property', () => {
@@ -45,13 +46,18 @@ describe('joinPath()', () => {
       expect(joinPath([0, 'a', 'b', 'c', 1, 2])).toEqual('[0].a.b.c[1][2]');
     });
 
-    test('handles strings with special characters', () => {
-      expect(joinPath(['exports', './*'])).toEqual('exports["./*"]');
-      expect(joinPath(['o', 'a.b'])).toEqual('o["a.b"]');
-      expect(joinPath(['o', 'c d'])).toEqual('o["c d"]');
-      expect(joinPath(['o', '1a'])).toEqual('o["1a"]');
-      expect(joinPath(['o', ''])).toEqual('o[""]');
-    });
+    test.each<{ input: NonEmptyArray<PropertyKey>; expected: string }>([
+      { input: ['exports', './*'], expected: 'exports["./*"]' },
+      { input: ['o', 'a.b'], expected: 'o["a.b"]' },
+      { input: ['o', 'c d'], expected: 'o["c d"]' },
+      { input: ['o', '1a'], expected: 'o["1a"]' },
+      { input: ['o', ''], expected: 'o[""]' },
+    ])(
+      'handles strings with special characters ($expected)',
+      ({ input, expected }) => {
+        expect(joinPath(input)).toEqual(expected);
+      }
+    );
 
     test('handles strings with empty quoted string', () => {
       expect(joinPath(['a', 'b', '"'])).toEqual('a.b["\\""]');
