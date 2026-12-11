@@ -1,0 +1,53 @@
+name: Renovate
+
+# Opens minor/patch version-update PRs and vulnerability-fix PRs for
+# package.json dependencies, and squash-merges them once CI passes, under the
+# rules in .github/renovate-global.json.
+on:
+  schedule:
+    # Every 4 hours, at 23 past
+    # https://crontab.guru/#23_*/4_*_*_*
+    - cron: '23 */4 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: renovate
+  cancel-in-progress: false
+
+jobs:
+  renovate:
+    runs-on: ubuntu-latest
+
+    # The app token expires after an hour; a longer run would fail half-way.
+    timeout-minutes: 55
+
+    permissions:
+      contents: read
+
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+
+      - name: Generate app token
+        id: app-token
+        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        with:
+          client-id: ${{ vars.CAUSALY_AUTOMATION_APP_CLIENT_ID }}
+          private-key: ${{ secrets.CAUSALY_AUTOMATION_APP_PRIVATE_KEY }}
+          repositories: zod-validation-error
+          permission-contents: write
+          permission-pull-requests: write
+          # The Dependency Dashboard is an issue.
+          permission-issues: write
+          permission-statuses: read
+          permission-checks: read
+          # Renovate reads Dependabot alerts to open vulnerability-fix PRs.
+          permission-vulnerability-alerts: read
+
+      - uses: renovatebot/github-action@266fef21329c44765ad42f9dea1f01f5d2d91084 # v46.3.13
+        with:
+          configurationFile: .github/renovate-global.json
+          token: ${{ steps.app-token.outputs.token }}
+          renovate-image: ghcr.io/renovatebot/renovate
+          renovate-version: 44.239.1@sha256:7dba1a3b916a2cf302ba0df458ddcc8fcbac3c92d0fe9882ac13ba0363de656b
+        env:
+          LOG_LEVEL: info

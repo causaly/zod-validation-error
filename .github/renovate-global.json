@@ -1,0 +1,69 @@
+{
+  "platform": "github",
+  "repositories": ["causaly/zod-validation-error"],
+  "onboarding": false,
+  "requireConfig": "ignored",
+  "allowScripts": false,
+  "allowedCommands": [],
+  "exposeAllEnv": false,
+  "enabledManagers": ["npm"],
+  "baseBranchPatterns": ["main"],
+  "dependencyDashboard": { "enabled": true },
+  "vulnerabilityAlerts": {
+    "enabled": true,
+    "labels": ["dependencies", "security"]
+  },
+  "lockFileMaintenance": { "enabled": false },
+  "rangeStrategy": "bump",
+  "minimumReleaseAge": "3 days",
+  "internalChecksFilter": "strict",
+  "statusCheckWhen": {
+    "artifactError": "never",
+    "configValidation": "never",
+    "mergeConfidence": "never",
+    "minimumReleaseAge": "never"
+  },
+  "prConcurrentLimit": 3,
+  "branchConcurrentLimit": 3,
+  "prHourlyLimit": 2,
+  "rebaseWhen": "behind-base-branch",
+  "automerge": true,
+  "automergeType": "pr",
+  "automergeStrategy": "squash",
+  "platformAutomerge": false,
+  "draftPR": false,
+  "commitBodyTable": true,
+  "labels": ["dependencies"],
+  "reviewers": ["jmike", "nikoskalogridis"],
+  "semanticCommits": "enabled",
+  "semanticCommitType": "chore",
+  "semanticCommitScope": "deps",
+  "branchPrefix": "renovate-",
+  "branchNameStrict": true,
+  "packageRules": [
+    {
+      "description": "engines.node is the support range the package promises to consumers, not a dependency to bump.",
+      "matchDepTypes": ["packageManager", "engines"],
+      "enabled": false
+    },
+    {
+      "description": "Version updates stay within minor and patch; vulnerabilityAlerts still opens fixes of any size.",
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    },
+    {
+      "groupName": "eslint",
+      "matchPackageNames": [
+        "eslint",
+        "eslint-*",
+        "@eslint/**",
+        "typescript-eslint",
+        "@typescript-eslint/**"
+      ]
+    },
+    {
+      "groupName": "types",
+      "matchPackageNames": ["@types/**"]
+    }
+  ]
+}
