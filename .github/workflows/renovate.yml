@@ -5,9 +5,9 @@ name: Renovate
 # rules in .github/renovate-global.json.
 on:
   schedule:
-    # Every day at 06:23 UTC
-    # https://crontab.guru/#23_6_*_*_*
-    - cron: '23 6 * * *'
+    # Every 4 hours, at 23 past
+    # https://crontab.guru/#23_*/4_*_*_*
+    - cron: '23 */4 * * *'
   workflow_dispatch:
 
 concurrency:
