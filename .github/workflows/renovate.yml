@@ -1,7 +1,8 @@
 name: Renovate
 
 # Opens minor/patch version-update PRs and vulnerability-fix PRs for
-# package.json dependencies, under the rules in .github/renovate-global.json.
+# package.json dependencies, and squash-merges them once CI passes, under the
+# rules in .github/renovate-global.json.
 on:
   schedule:
     # Every day at 06:23 UTC
