@@ -1,5 +1,11 @@
 # @causaly/zod-validation-error
 
+## 5.0.1
+
+### Patch Changes
+
+- de82baf: Anchor `identifierRegex` in `joinPath` so non-identifier property keys containing identifier substrings (such as `"a.b"`, `"c d"`, `"1a"`, or `"custom-path"`) use bracket notation instead of dot notation.
+
 ## 5.0.0
 
 _Note: This is a major release due to the change in the error messages. Otherwise, it is 100% compatible with the previous version. If you don't really care about the exact wording of the error messages, you can safely upgrade to v.5.0.0 without any code changes._
