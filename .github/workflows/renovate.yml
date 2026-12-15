@@ -31,9 +31,8 @@ jobs:
         id: app-token
         uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
         with:
-          # An App ID works here too: GitHub accepts either as the JWT issuer.
-          client-id: ${{ secrets.CAUSALY_AUTOMATION_APP_ID }}
-          private-key: ${{ secrets.CAUSALY_AUTOMATION_APP_PRIVATE_KEY }}
+          client-id: ${{ vars.OSS_AUTOMATION_APP_CLIENT_ID }}
+          private-key: ${{ secrets.OSS_AUTOMATION_APP_PRIVATE_KEY }}
           repositories: zod-validation-error
           permission-contents: write
           permission-pull-requests: write
