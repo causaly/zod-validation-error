@@ -16,6 +16,24 @@ jobs:
         with:
           repo-token: ${{ secrets.GITHUB_TOKEN }}
 
+  workflow-triggers:
+    # bypass the action if the PR is a draft
+    if: github.event.pull_request.draft == false
+    name: workflow-triggers
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # These triggers run with repo secrets (incl. the Renovate app key) on
+      # events a fork PR can cause; keep them out unless reviewed for that.
+      # The brackets stop the pattern from matching this file.
+      - name: Block privileged PR triggers
+        run: |
+          if grep -rnwE 'pull_request_targe[t]|workflow_ru[n]' .github/workflows; then
+            echo "::error::Privileged PR triggers are not allowed in this repo, see ci.yml"
+            exit 1
+          fi
+
   build:
     # bypass the action if the PR is a draft
     if: github.event.pull_request.draft == false
