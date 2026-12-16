@@ -99,7 +99,7 @@
     "lint-staged": "^15.5.2",
     "prettier": "^3.10.2",
     "tsup": "^9.0.0",
-    "typescript": "^5.1.6",
+    "typescript": "^5.9.3",
     "typescript-eslint": "^8.70.0",
     "vitest": "^4.1.12",
     "zod": "^4.5.4"
