@@ -97,4 +97,16 @@ describe('stringify()', () => {
       })
     ).toBe(date.toLocaleString('ar-EG'));
   });
+
+  test('stringifies invalid date without throwing', () => {
+    const invalidDate = new Date('invalid');
+    expect(stringify(invalidDate)).toBe('Invalid Date');
+    expect(stringify(invalidDate, { localization: false })).toBe(
+      'Invalid Date'
+    );
+    expect(stringify(invalidDate, { localization: true })).toBe('Invalid Date');
+    expect(stringify(invalidDate, { localization: 'en-US' })).toBe(
+      'Invalid Date'
+    );
+  });
 });

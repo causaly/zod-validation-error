@@ -35,6 +35,9 @@ export function stringify(
     }
     default: {
       if (value instanceof Date) {
+        if (Number.isNaN(value.getTime())) {
+          return 'Invalid Date';
+        }
         switch (options.localization) {
           case true:
             return value.toLocaleString();
