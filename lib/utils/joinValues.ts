@@ -6,6 +6,7 @@ export type JoinValuesOptions = {
   lastSeparator?: string;
   wrapStringValuesInQuote?: boolean;
   maxValuesToDisplay?: number;
+  localization?: boolean | Intl.LocalesArgument;
 };
 
 export function joinValues(
@@ -19,6 +20,7 @@ export function joinValues(
   ).map((value) => {
     return stringify(value, {
       wrapStringValueInQuote: options.wrapStringValuesInQuote,
+      localization: options.localization,
     });
   });
 

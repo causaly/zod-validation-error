@@ -44,6 +44,18 @@ describe('joinValues()', () => {
     ).toBe('1|a|true|null|symbol');
   });
 
+  test('does not localize numbers when localization is false', () => {
+    expect(
+      joinValues([1234, 5678], { separator: ', ', localization: false })
+    ).toBe('1234, 5678');
+  });
+
+  test('localizes numbers by default', () => {
+    expect(joinValues([1234, 5678], { separator: ', ' })).toBe(
+      `${(1234).toLocaleString()}, ${(5678).toLocaleString()}`
+    );
+  });
+
   test('accepts multiple options', () => {
     expect(
       joinValues(['a', 'b', 'c', 'd', 'e'], {

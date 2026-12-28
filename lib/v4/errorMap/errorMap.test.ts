@@ -585,9 +585,63 @@ describe('errorMap', () => {
         `"expected value to be "foo", received "bar""`
       );
     });
+
+    test('localizes numbers by default', () => {
+      const schema = zod.object({
+        input: zod.literal(1234),
+      });
+      const result = schema.safeParse({ input: 1 });
+      if (result.success) {
+        throw new Error('Expected failure');
+      }
+
+      expect(result.error.issues[0].message).toBe(
+        `expected value to be ${(1234).toLocaleString()}`
+      );
+    });
+
+    test('respects numberLocalization when set to false', () => {
+      const schema = zod.object({
+        input: zod.literal(1234),
+      });
+      const result = schema.safeParse(
+        { input: 1 },
+        {
+          error: createErrorMap({
+            numberLocalization: false,
+          }),
+        }
+      );
+      if (result.success) {
+        throw new Error('Expected failure');
+      }
+
+      expect(result.error.issues[0].message).toBe('expected value to be 1234');
+    });
   });
 
   describe('invalid enumeration', () => {
+    test('respects numberLocalization when set to false', () => {
+      const schema = zod.object({
+        input: zod.enum({ first: 1234, next: 5678 }),
+      });
+      const result = schema.safeParse(
+        { input: 1 },
+        {
+          error: createErrorMap({
+            numberLocalization: false,
+          }),
+        }
+      );
+      if (result.success) {
+        throw new Error('Expected failure');
+      }
+
+      expect(result.error.issues[0].message).toBe(
+        'expected value to be one of 1234 or 5678'
+      );
+    });
+
     test('string values', () => {
       const schema = zod.object({
         input: zod.enum(['foo', 'bar']),
