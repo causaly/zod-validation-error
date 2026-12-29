@@ -38,6 +38,14 @@ describe('stringify()', () => {
     ).toBe('١٬٢٣٤');
   });
 
+  test('stringifies fractional numbers without rounding to 3 decimals', () => {
+    expect(stringify(0.0005)).toBe('0.0005');
+    expect(stringify(0.12345, { localization: true })).toBe('0.12345');
+    expect(stringify(1234.56789, { localization: 'en-US' })).toBe(
+      '1,234.56789'
+    );
+  });
+
   test('stringifies bigint', () => {
     expect(stringify(BigInt(1234))).toBe('1,234');
   });
