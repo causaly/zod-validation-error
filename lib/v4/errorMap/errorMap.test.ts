@@ -565,6 +565,18 @@ describe('errorMap', () => {
       );
     });
 
+    test('preserves precision for fractional numeric literals', () => {
+      const schema = zod.literal([0.0001, 0.0002]);
+      const result = schema.safeParse(1);
+      if (result.success) {
+        throw new Error('Expected failure');
+      }
+
+      expect(result.error.issues[0].message).toBe(
+        'expected value to be one of 0.0001 or 0.0002'
+      );
+    });
+
     test('displays the input value when reportInput is set to "typeAndValue"', () => {
       const schema = zod.object({
         input: zod.literal('foo'),
@@ -833,6 +845,17 @@ describe('errorMap', () => {
       );
     });
 
+    test('preserves precision for fractional max limit', () => {
+      const schema = zod.number().max(0.0005);
+      const result = schema.safeParse(1);
+      if (result.success) {
+        throw new Error('Expected failure');
+      }
+      expect(result.error.issues[0].message).toBe(
+        'expected number to be less than or equal to 0.0005'
+      );
+    });
+
     test('less than number', () => {
       const schema = zod.object({
         input: zod.number().lt(10),
@@ -947,6 +970,17 @@ describe('errorMap', () => {
       }
       expect(result.error.issues[0].message).toMatchInlineSnapshot(
         `"expected number to be greater than or equal to 10"`
+      );
+    });
+
+    test('preserves precision for fractional min limit', () => {
+      const schema = zod.number().min(0.12345);
+      const result = schema.safeParse(0.1234);
+      if (result.success) {
+        throw new Error('Expected failure');
+      }
+      expect(result.error.issues[0].message).toBe(
+        'expected number to be greater than or equal to 0.12345'
       );
     });
 

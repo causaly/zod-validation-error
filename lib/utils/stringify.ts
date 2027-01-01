@@ -20,11 +20,15 @@ export function stringify(
     case 'number': {
       switch (options.localization) {
         case true:
-          return value.toLocaleString();
+          return value.toLocaleString(undefined, {
+            maximumFractionDigits: 20,
+          });
         case false:
           return value.toString();
         default:
-          return value.toLocaleString(options.localization);
+          return value.toLocaleString(options.localization, {
+            maximumFractionDigits: 20,
+          });
       }
     }
     case 'string': {
