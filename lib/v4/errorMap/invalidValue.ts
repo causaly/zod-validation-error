@@ -26,6 +26,7 @@ export function parseInvalidValueIssue(
   } else if (issue.values.length === 1) {
     const valueStr = stringify(issue.values[0], {
       wrapStringValueInQuote: true,
+      localization: options.numberLocalization,
     });
     message = `expected value to be ${valueStr}`;
   } else {
@@ -34,6 +35,7 @@ export function parseInvalidValueIssue(
       lastSeparator: options.allowedValuesLastSeparator,
       wrapStringValuesInQuote: options.wrapAllowedValuesInQuote,
       maxValuesToDisplay: options.maxAllowedValuesToDisplay,
+      localization: options.numberLocalization,
     });
     message = `expected value to be one of ${valuesStr}`;
   }
